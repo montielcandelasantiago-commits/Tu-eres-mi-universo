@@ -1,0 +1,885 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi universo ❤️</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+body {
+    margin: 0;
+    min-height: 100vh;
+
+    color: white;
+    font-family: Arial, sans-serif;
+
+    background-color: #080612;
+
+    background-image:
+        linear-gradient(
+            rgba(0, 0, 0, 0.30),
+            rgba(0, 0, 0, 0.30)
+        ),
+        url("descarga (13).jpg");
+
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+body {
+    position: relative;
+}
+
+/* Brillo alrededor de la página */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+
+    pointer-events: none;
+
+    z-index: 999;
+
+    box-shadow:
+        inset 0 0 40px rgba(255, 80, 180, 0.7),
+        inset 0 0 100px rgba(150, 70, 255, 0.4);
+
+    animation: brilloBorde 3s ease-in-out infinite alternate;
+}
+
+@keyframes brilloBorde {
+
+    from {
+        box-shadow:
+            inset 0 0 25px rgba(255, 80, 180, 0.5),
+            inset 0 0 70px rgba(150, 70, 255, 0.25);
+    }
+
+    to {
+        box-shadow:
+            inset 0 0 45px rgba(255, 80, 180, 0.9),
+            inset 0 0 120px rgba(150, 70, 255, 0.5);
+    }
+}
+
+        /* =========================
+           FONDO GENERAL
+        ========================= */
+                .pantalla {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+}
+
+/* IMAGEN DE FONDO */
+.pantalla::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    transform: scale(1.02);
+
+    z-index: 0;
+}
+
+/* OSCURECER UN POQUITO */
+.pantalla::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        rgba(0,0,0,.15),
+        rgba(0,0,0,.35)
+    );
+
+    z-index: 1;
+}
+
+/* TEXTO POR ENCIMA */
+.contenido {
+    position: relative;
+    z-index: 10;
+
+    width: 100%;
+    max-width: 900px;
+
+    margin: 0 auto;
+
+    padding: 20px;
+
+    text-align: center;
+}
+
+        /* =========================
+           CONTENIDO PRINCIPAL
+        ========================= */
+
+        .contenido {
+            position: relative;
+            z-index: 10;
+            width: 90%;
+            max-width: 800px;
+        }
+
+        .pequeno {
+            font-size: 15px;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            opacity: .8;
+            margin-bottom: 20px;
+
+            animation: aparecer 2s ease;
+        }
+
+        h1 {
+            font-size: clamp(45px, 9vw, 90px);
+            font-weight: 700;
+
+            text-shadow:
+                0 0 10px rgba(255,255,255,.8),
+                0 0 30px rgba(255,50,130,.7);
+
+            animation: aparecer 2s ease;
+        }
+
+        .linea {
+            width: 80px;
+            height: 2px;
+            background: white;
+            margin: 25px auto;
+            box-shadow: 0 0 15px #ff4f9a;
+        }
+
+       #texto {
+    width: 90%;
+    max-width: 750px;
+
+    margin: 0 auto;
+
+    font-size: clamp(18px, 3vw, 28px);
+
+    line-height: 1.6;
+
+    text-align: center;
+
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+
+    min-height: 120px;
+
+    text-shadow: 0 0 15px rgba(255,255,255,.5);
+
+    transition: opacity .5s;
+}
+
+        /* Cursor máquina de escribir */
+
+        #texto::after {
+            content: "|";
+            animation: cursor .7s infinite;
+            margin-left: 4px;
+        }
+
+        @keyframes cursor {
+            50% {
+                opacity: 0;
+            }
+        }
+
+        /* =========================
+           BOTÓN
+        ========================= */
+
+        .boton {
+            margin-top: 35px;
+
+            padding: 14px 30px;
+
+            border: 1px solid rgba(255,255,255,.6);
+            border-radius: 50px;
+
+            background: rgba(255,255,255,.08);
+            backdrop-filter: blur(8px);
+
+            color: white;
+
+            font-size: 16px;
+
+            cursor: pointer;
+
+            transition: .4s;
+        }
+
+        .boton:hover {
+            transform: scale(1.08);
+
+            background: rgba(255,70,150,.25);
+
+            box-shadow:
+                0 0 20px rgba(255,80,160,.6),
+                0 0 50px rgba(255,80,160,.3);
+        }
+
+        /* =========================
+           INDICADOR SCROLL
+        ========================= */
+
+        .scroll {
+            position: absolute;
+            bottom: 25px;
+            left: 50%;
+            transform: translateX(-50%);
+
+            font-size: 12px;
+            letter-spacing: 3px;
+            opacity: .6;
+
+            animation: subirBajar 2s infinite;
+        }
+
+        @keyframes subirBajar {
+            0%,100% {
+                transform: translate(-50%, 0);
+            }
+
+            50% {
+                transform: translate(-50%, -10px);
+            }
+        }
+
+        /* =========================
+           CORAZONES
+        ========================= */
+
+        .corazon {
+            position: fixed;
+
+            bottom: -50px;
+
+            font-size: 20px;
+
+            z-index: 20;
+
+            pointer-events: none;
+
+            animation:
+                flotar linear forwards;
+
+            filter:
+                drop-shadow(0 0 8px rgba(255,60,130,.8));
+        }
+
+        @keyframes flotar {
+
+            0% {
+                transform:
+                    translateY(0)
+                    translateX(0)
+                    rotate(0deg)
+                    scale(.7);
+
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 1;
+            }
+
+            50% {
+                transform:
+                    translateY(-50vh)
+                    translateX(30px)
+                    rotate(15deg)
+                    scale(1);
+            }
+
+            100% {
+                transform:
+                    translateY(-115vh)
+                    translateX(-40px)
+                    rotate(-20deg)
+                    scale(1.3);
+
+                opacity: 0;
+            }
+        }
+
+        /* =========================
+           DESTELLOS
+        ========================= */
+
+        .destello {
+            position: fixed;
+
+            width: 4px;
+            height: 4px;
+
+            background: white;
+
+            border-radius: 50%;
+
+            z-index: 5;
+
+            box-shadow:
+                0 0 8px white,
+                0 0 18px white;
+
+            animation: parpadear 2s infinite alternate;
+        }
+
+        @keyframes parpadear {
+
+            from {
+                opacity: .2;
+                transform: scale(.5);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1.5);
+            }
+        }
+
+        /* =========================
+           SEGUNDA SECCIÓN
+        ========================= */
+
+        .seccion {
+            min-height: 100vh;
+
+            position: relative;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            padding: 50px 20px;
+
+            text-align: center;
+
+            background-image:
+                linear-gradient(
+                    rgba(0,0,0,.55),
+                    rgba(0,0,0,.85)
+                ),
+                url("imagenes/mj1.jpg");
+
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .carta {
+            max-width: 700px;
+
+            padding: 40px;
+
+            border-radius: 25px;
+
+            background: rgba(255,255,255,.07);
+
+            border: 1px solid rgba(255,255,255,.15);
+
+            backdrop-filter: blur(10px);
+
+            box-shadow:
+                0 0 50px rgba(255,40,120,.12);
+        }
+
+        .carta h2 {
+            font-size: 40px;
+            margin-bottom: 25px;
+
+            text-shadow:
+                0 0 20px rgba(255,80,160,.8);
+        }
+
+        .carta p {
+            font-size: 20px;
+            line-height: 1.8;
+            color: #eee;
+        }
+
+        /* =========================
+           TERCERA SECCIÓN
+        ========================= */
+
+        .final {
+            min-height: 100vh;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            text-align: center;
+
+            padding: 30px;
+
+            background-image:
+                linear-gradient(
+                    rgba(0,0,0,.5),
+                    rgba(0,0,0,.85)
+                ),
+                url("imagenes/spiderman2.jpg");
+
+            background-size: cover;
+            background-position: center;
+        }
+
+        .final h2 {
+            font-size: clamp(35px, 7vw, 70px);
+
+            text-shadow:
+                0 0 20px #ff4f9a,
+                0 0 50px rgba(255,50,130,.5);
+        }
+
+        .final p {
+            margin-top: 20px;
+
+            font-size: 20px;
+
+            color: #ddd;
+        }
+
+        /* =========================
+           ANIMACIONES
+        ========================= */
+
+        @keyframes aparecer {
+
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* =========================
+           CELULAR
+        ========================= */
+
+        @media(max-width:600px) {
+
+            .pantalla,
+            .seccion,
+            .final {
+                background-attachment: scroll;
+            }
+
+            .carta {
+                padding: 25px 20px;
+            }
+
+            .carta h2 {
+                font-size: 32px;
+            }
+
+            .carta p {
+                font-size: 17px;
+            }
+
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+    <!-- PRIMERA PARTE -->
+
+    <section class="pantalla">
+
+        <div class="contenido">
+
+            <div class="pequeno">
+                Para ti, con todo mi cariño
+            </div>
+
+            <h1>❤️ Tu eres mi universo ❤️</h1>
+
+            <div class="linea"></div>
+
+            <div id="texto"></div>
+
+            <button class="boton" onclick="siguienteFrase()">
+           Hay más para ti
+            </button>
+
+        </div>
+
+        <div class="scroll">
+            ↓ sigue bajando ↓
+        </div>
+
+    </section>
+
+
+    <!-- SEGUNDA PARTE -->
+
+    <section class="seccion">
+
+        <div class="carta">
+
+            <h2>Si pudiera explicarte lo que significas... 🌙</h2>
+
+            <p>
+
+                Probablemente no encontraría las palabras exactas.
+
+                <br><br>
+
+                Porque lo que siento por ti no cabe
+                completamente en una frase bonita.
+                Está en los pequeños momentos,
+                en las conversaciones que quisiera repetir,
+                en las veces que una simple sonrisa tuya
+                puede cambiar por completo mi día.
+
+                <br><br>
+
+                No quiero que pienses que tienes que ser perfecta
+                para que te quiera.
+                Me gusta poder conocerte tal como eres,
+                con tus días buenos, tus días difíciles,
+                tus silencios, tus sueños y todo aquello
+                que te hace ser tú.
+
+                <br><br>
+
+                Y si alguna vez dudas de cuánto significas para mí,
+                recuerda que hay alguien que se siente
+                profundamente afortunado de haberte encontrado. 
+
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- TERCERA PARTE -->
+
+    <section class="seccion">
+
+        <div class="carta">
+
+            <h2>"No quiero prometerte un cuento perfecto"</h2>
+
+            <p>
+
+                Quiero algo mucho más real.
+
+                <br><br>
+
+                Quiero estar en los días en los que todo salga bien,
+                pero también en aquellos en los que necesites
+                un poco más de paciencia, comprensión o compañía.
+
+                <br><br>
+
+                Porque querer a alguien no significa solamente
+                disfrutar de sus momentos bonitos.
+                También significa aprender a escuchar,
+                entender y quedarse cuando las cosas
+                no son tan sencillas.
+
+                <br><br>
+
+                Y no digo q este relacion dure para siempre pero si es haci , 
+                me sentiria el hombre mas afortunado por tenerte ,
+                por que  si la vida nos pone caminos difíciles,
+                espero que siempre podamos recordar
+                por qué decidimos caminar juntos. 
+
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- CUARTA PARTE -->
+
+    <section class="seccion">
+
+        <div class="carta">
+
+            <h2>Entre tantas personas... ✨</h2>
+
+            <p>
+
+                Me parece increíble que, entre tantos lugares,
+                tantos días y tantas casualidades,
+                nuestros caminos hayan terminado encontrándose.
+
+                Aunque no hallamos tenido nuestros mejores momentos,
+                nos hallamos lastimado mutuamente ,
+                siempre te ame y te amare.
+
+                <br><br>
+
+                Quizás el universo no tenía planeado
+                exactamente cómo iba a suceder,
+                pero yo agradezco profundamente
+                que haya sucedido.
+
+                <br><br>
+
+                Porque desde que llegaste,
+                algunos días tienen otro significado,
+                algunas canciones tienen otro sentido
+                y algunos recuerdos tienen tu nombre.
+
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- FINAL -->
+
+    <section class="final">
+
+        <div>
+
+            <h2>
+                En este universo...
+            </h2>
+
+            <p>
+                ❤️ te elegiría una y otra vez. ❤️
+            </p>
+
+            <br>
+
+            <p>
+                Gracias por existir,
+                por coincidir conmigo
+                y por formar parte de mi historia.
+
+                <br> <br>
+
+
+               Con este nuevo comienzo todo nos saldra :
+
+               <br><br>
+                           perfecto.....❤️
+            </p>
+
+        </div>
+
+    </section>
+
+
+</body>
+
+
+<script>
+
+/* ==================================================
+   FRASES
+================================================== */
+
+const frases = [
+
+    "Entre millones de personas, la vida hizo que nuestros caminos se encontraran. Y de todas las casualidades que pudieron suceder, tú eres mi favorita. ",
+
+    "No llegaste a mi vida para hacerla perfecta. Llegaste para hacerla más bonita, más sincera y llena de momentos que algún día voy a recordar con una sonrisa.",
+
+    "Hay cosas que no sé explicar con palabras, pero puedo sentirlas cada vez que pienso en ti. Y quizá eso sea lo más bonito: que algunas emociones simplemente se sienten.",
+
+    "Me gusta saber que puedo conocerte poco a poco, descubrir tus sueños, tus pensamientos, tus pequeñas cosas y todo aquello que te hace ser la persona que eres.",
+
+    "Si alguna vez tienes un día difícil, quiero que recuerdes algo: no tienes que esconder lo que sientes para merecer cariño, comprensión o compañía.",
+
+    "No sé qué nos depare el futuro, pero sí sé que agradezco profundamente el presente que tengo contigo.",
+
+    "Quizás existan millones de estrellas, pero algunas personas tienen una forma especial de convertirse en luz dentro de nuestra vida. Tú eres una de ellas. ",
+
+    "Si pudiera guardar algunos momentos para siempre, seguramente muchos tendrían tu sonrisa, tu voz y esas pequeñas cosas que quizás tú ni siquiera notas.",
+
+    "No quiero quererte solamente cuando todo sea fácil. También quiero aprender a entenderte cuando necesites paciencia, espacio o simplemente alguien que te escuche.",
+
+    "Y si pudiera volver al momento en que nuestros caminos se cruzaron, sabiendo todo lo que sé ahora, volvería a elegir conocerte. "
+
+];
+
+
+let indice = 0;
+
+const texto = document.getElementById("texto");
+
+
+/* ==================================================
+   MÁQUINA DE ESCRIBIR
+================================================== */
+
+function escribirFrase(frase) {
+
+    texto.textContent = "";
+
+    let i = 0;
+
+    const velocidad = 45;
+
+    const escribir = setInterval(() => {
+
+        texto.textContent += frase.charAt(i);
+
+        i++;
+
+        if (i >= frase.length) {
+
+            clearInterval(escribir);
+
+        }
+
+    }, velocidad);
+
+}
+
+
+/* Primera frase */
+
+escribirFrase(frases[0]);
+
+
+/* Cambiar frase */
+
+function siguienteFrase() {
+
+    indice++;
+
+    if (indice >= frases.length) {
+        indice = 0;
+    }
+
+    escribirFrase(frases[indice]);
+
+    crearCorazones(10);
+}
+
+
+/* ==================================================
+   CORAZONES AUTOMÁTICOS
+================================================== */
+
+function crearCorazones(cantidad = 3) {
+
+    for (let i = 0; i < cantidad; i++) {
+
+        const corazon = document.createElement("div");
+
+        corazon.classList.add("corazon");
+
+        const tipos = [
+            "❤️",
+            "💗",
+            "💖",
+            "💕",
+            "💘"
+        ];
+
+        corazon.textContent =
+            tipos[Math.floor(Math.random() * tipos.length)];
+
+        corazon.style.left =
+            Math.random() * 100 + "vw";
+
+        corazon.style.fontSize =
+            (15 + Math.random() * 25) + "px";
+
+        corazon.style.animationDuration =
+            (5 + Math.random() * 5) + "s";
+
+        document.body.appendChild(corazon);
+
+        setTimeout(() => {
+
+            corazon.remove();
+
+        }, 10000);
+
+    }
+
+}
+
+
+/* Corazones cada cierto tiempo */
+
+setInterval(() => {
+
+    crearCorazones(2);
+
+}, 1200);
+
+
+/* ==================================================
+   DESTELLOS
+================================================== */
+
+function crearDestellos() {
+
+    for (let i = 0; i < 35; i++) {
+
+        const estrella = document.createElement("div");
+
+        estrella.classList.add("destello");
+
+        estrella.style.left =
+            Math.random() * 100 + "vw";
+
+        estrella.style.top =
+            Math.random() * 100 + "vh";
+
+        estrella.style.animationDelay =
+            Math.random() * 3 + "s";
+
+        document.body.appendChild(estrella);
+
+    }
+
+}
+
+crearDestellos();
+
+</script>
+
+
+</body>
+</html>
